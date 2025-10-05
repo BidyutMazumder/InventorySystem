@@ -7,11 +7,12 @@ global using MediatR;
 global using Microsoft.AspNetCore.Http;
 global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.AspNetCore.Authorization;
+global using Microsoft.AspNetCore.Builder;
 
 global using InventorySystem.API.Middleware;
 global using InventorySystem.Application.Models;
 global using InventorySystem.Application;
-global using InventorySystem.API.ServiceRegistration;
+global using InventorySystem.API.ServiceRegistrations;
 global using InventorySystem.Infrastructure;
 global using InventorySystem.Application.Features.Auth.Commands.LoginCommand;
 global using InventorySystem.Application.Features.Auth.Commands.RegisterCommand;

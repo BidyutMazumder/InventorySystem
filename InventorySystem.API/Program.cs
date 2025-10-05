@@ -24,7 +24,7 @@ app.UseMiddleware<GlobalExceptionMiddleware>();
 app.MapDefaultEndpoints();
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    //app.MapOpenApi();
     app.UseSwagger();
     app.UseSwaggerUI();
 }

@@ -1,0 +1,43 @@
+﻿AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: InventorySystem.API Serverless Application (for local + AWS deployment)
+
+Globals:
+  Function:
+    Timeout: 30          # seconds
+    MemorySize: 512      # MB
+    Runtime: dotnet8
+    Architectures:
+      - x86_64
+
+Resources:
+  InventorySystemFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: InventorySystemFunction
+      Handler: InventorySystem.API::InventorySystem.API.LambdaEntryPoint::FunctionHandlerAsync
+      CodeUri: .
+      Environment:
+        Variables:
+          ASPNETCORE_ENVIRONMENT: Production
+
+          # ✅ Local testing (via SAM + Docker)
+          # For Windows/Mac, 'host.docker.internal' allows Docker to reach your machine’s SQL Server.
+          # Change these when deploying to AWS to your RDS endpoint.
+          
+          InventorySystemConnectionString: "Server=host.docker.internal;Database=InventorySystemDB;User Id=sa;Password=admin;TrustServerCertificate=True;"
+          InventorySystemAuthConnectionString: "Server=host.docker.internal;Database=InventorySystemAuthDB;User Id=sa;Password=admin;TrustServerCertificate=True;"
+
+
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+
+Outputs:
+  ApiUrl:
+    Description: "API Gateway endpoint URL for InventorySystem.API"
+    Value:
+      Fn::Sub: "https://${InventorySystemFunction.ApiGatewayRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"

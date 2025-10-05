@@ -1,4 +1,4 @@
-﻿namespace InventorySystem.API.ServiceRegistration;
+﻿namespace InventorySystem.API.ServiceRegistrations;
 
 public static class ServiceRegistration
 {
@@ -34,7 +34,7 @@ public static class ServiceRegistration
             });
         });
 
-        service.AddOpenApi();
+        //service.AddOpenApi();
        
         return service;
     }

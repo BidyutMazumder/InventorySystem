@@ -38,11 +38,13 @@ public static class InfrastructureServiceRegistration
                         Encoding.UTF8.GetBytes(configuration["JWT:Key"]))
                 };
             });
+        var connString = Environment.GetEnvironmentVariable("InventorySystemConnectionString");
+        var authConnString = Environment.GetEnvironmentVariable("InventorySystemAuthConnectionString");
         services.AddDbContext<InventorySystemDbContext>(options =>
-            options.UseSqlServer(configuration.GetConnectionString("InventorySystemConnectionString")));
+            options.UseSqlServer(connString));
 
         services.AddDbContext<InventorySystemAuthDbContext>(options =>
-            options.UseSqlServer(configuration.GetConnectionString("InventorySystemAuthConnectionString")));
+            options.UseSqlServer(authConnString));
         services.AddTransient<ITokenService, TokenService>();
         services.AddScoped<DapperContext>();
         services.AddScoped<IProductRepository, ProductRepository>();

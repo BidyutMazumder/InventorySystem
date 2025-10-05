@@ -12,6 +12,7 @@ global using Microsoft.Data.SqlClient;
 global using System.Data;
 global using Dapper;
 
+
 global using InventorySystem.Application.Contracts.Infrastructure.Auth;
 global using InventorySystem.Infrastructure.Infrastructure.Auth;
 global using InventorySystem.Application.Contracts.Persistence.Products;
